@@ -1,0 +1,19 @@
+evaluation_metrics:
+  MAE: 22220.972032931066
+  MAPE: 6.1421889850461096
+  R2: 0.9546569219099745
+  RMSE: 27182.686964501005
+model_file: models/saved/xgboost_house_model.json
+model_params:
+  colsample_bytree: 0.8
+  learning_rate: 0.1
+  max_depth: 4
+  n_estimators: 200
+  n_jobs: -1
+  objective: reg:squarederror
+  random_state: 42
+  reg_alpha: 0.1
+  reg_lambda: 1.0
+  subsample: 0.8
+save_format: joblib_pkl
+timestamp: '2026-04-21 11:25:51'

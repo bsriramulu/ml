@@ -1,0 +1,40 @@
+xgboost_house_price/
+│
+├── config/
+│   └── config.yaml                 # All model & project configurations
+│
+├── data/
+│   ├── raw/                        # Raw generated data stored here
+│   └── processed/                  # Cleaned & encoded data stored here
+│
+├── models/
+│   └── saved/                      # Trained model saved here
+│
+├── outputs/
+│   ├── plots/                      # All charts saved here
+│   └── reports/                    # Performance reports saved here
+│
+├── src/
+│   ├── __init__.py                 # Makes src a Python package
+│   ├── data_generator.py           # Creates synthetic dataset
+│   ├── data_preprocessor.py        # Cleans and prepares data
+│   ├── model_trainer.py            # Builds and trains XGBoost
+│   ├── model_evaluator.py          # Evaluates model performance
+│   ├── visualizer.py               # All plotting functions
+│   └── predictor.py                # Predicts on new houses
+│
+├── tests/
+│   ├── __init__.py
+│   ├── test_data_generator.py      # Unit tests for data generation
+│   ├── test_preprocessor.py        # Unit tests for preprocessing
+│   └── test_model.py               # Unit tests for model
+│
+├── logs/
+│   └── training.log                # Auto-generated training logs
+│
+├── requirements.txt                # All Python dependencies
+├── setup.py                        # Package installation file
+├── .env                            # Environment variables
+├── .gitignore                      # Files to exclude from Git
+├── README.md                       # Project documentation
+└── main.py                         # Master entry point (run this!)

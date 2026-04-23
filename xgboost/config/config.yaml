@@ -1,0 +1,120 @@
+# =============================================
+# XGBoost House Price Prediction
+# Master Configuration File
+# All settings are centralized here so you 
+# never have to dig into the code to change
+# a parameter. Just update this file!
+# =============================================
+
+# --------------------------
+# Project Identity
+# --------------------------
+project:
+  name: "XGBoost House Price Predictor"
+  version: "1.0.0"
+  author: "ML Class Project"
+  description: "Predicts house prices using XGBoost Gradient Boosting"
+
+# --------------------------
+# Data Generation Settings
+# These control the synthetic dataset we create
+# --------------------------
+data:
+  num_houses: 500           # Total number of houses to generate
+  random_seed: 42           # Seed for reproducibility
+  test_size: 0.2            # 20% of data used for testing
+  train_size: 0.8           # 80% of data used for training
+
+  # Feature ranges for data generation
+  features:
+    size_sqft:
+      min: 800
+      max: 4000
+    bedrooms:
+      min: 1
+      max: 6
+    house_age:
+      min: 0
+      max: 50
+    neighborhood_score:
+      min: 1
+      max: 10
+    has_garage:
+      options: [0, 1]
+    neighborhood_type:
+      options: ["Urban", "Suburban", "Rural"]
+
+  # Price formula coefficients
+  # These define how each feature contributes to price
+  price_formula:
+    size_coefficient: 120         # $120 per square foot
+    bedroom_coefficient: 15000    # $15,000 per bedroom
+    age_coefficient: -1500        # -$1,500 per year of age
+    neighborhood_coefficient: 20000  # $20,000 per score point
+    garage_bonus: 25000           # $25,000 for having garage
+    noise_std: 20000              # Random noise standard deviation
+
+  # File paths for saving data
+  paths:
+    raw_data: "data/raw/house_data_raw.csv"
+    processed_data: "data/processed/house_data_processed.csv"
+
+# --------------------------
+# XGBoost Model Parameters
+# These are the "knobs" we discussed in class!
+# --------------------------
+model:
+  params:
+    n_estimators: 200           # Number of trees (doctors in the team)
+    max_depth: 4                # How deep each tree can grow
+    learning_rate: 0.1          # Step size (how big each correction is)
+    subsample: 0.8              # Fraction of data each tree sees
+    colsample_bytree: 0.8       # Fraction of features each tree uses
+    reg_alpha: 0.1              # L1 Regularization (Lasso)
+    reg_lambda: 1.0             # L2 Regularization (Ridge)
+    objective: "reg:squarederror"  # What we are minimizing
+    random_state: 42            # Reproducibility
+    n_jobs: -1                  # Use all CPU cores
+
+  # Training settings
+  training:
+    verbose: 50                 # Print progress every 50 trees
+    eval_metric: "rmse"         # Metric to track during training
+
+  # Where to save the trained model
+  paths:
+    saved_model: "models/saved/xgboost_house_model.json"
+    model_metadata: "models/saved/model_metadata.yaml"
+
+# --------------------------
+# Evaluation Thresholds
+# Used to grade model performance
+# --------------------------
+evaluation:
+  r2_thresholds:
+    excellent: 0.90    # R2 > 0.90 = Excellent
+    good: 0.75         # R2 > 0.75 = Good
+    poor: 0.0          # R2 < 0.75 = Needs improvement
+
+# --------------------------
+# Output & Reporting Settings
+# --------------------------
+outputs:
+  plots:
+    feature_importance: "outputs/plots/feature_importance.png"
+    learning_curve: "outputs/plots/learning_curve.png"
+    prediction_vs_actual: "outputs/plots/prediction_vs_actual.png"
+    residuals: "outputs/plots/residuals.png"
+    dpi: 150
+    style: "seaborn-v0_8-whitegrid"
+
+  reports:
+    performance_report: "outputs/reports/model_performance.txt"
+
+# --------------------------
+# Logging Settings
+# --------------------------
+logging:
+  log_file: "logs/training.log"
+  level: "INFO"               # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"

@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+collecting ... collected 26 items
+
+tests/test_preprocessor.py::TestDataPreprocessorInit::test_preprocessor_initializes              PASSED
+tests/test_preprocessor.py::TestDataPreprocessorInit::test_label_encoders_empty_at_init          PASSED
+tests/test_preprocessor.py::TestDataPreprocessorInit::test_config_stored_correctly               PASSED
+tests/test_preprocessor.py::TestEncodeCategoricals::test_encode_returns_dataframe                PASSED
+tests/test_preprocessor.py::TestEncodeCategoricals::test_neighborhood_type_is_numeric_after_encoding PASSED
+tests/test_preprocessor.py::TestEncodeCategoricals::test_numeric_columns_unchanged_after_encoding PASSED
+tests/test_preprocessor.py::TestEncodeCategoricals::test_encoded_values_are_within_valid_range   PASSED
+tests/test_preprocessor.py::TestEncodeCategoricals::test_label_encoders_populated_after_encoding PASSED
+tests/test_preprocessor.py::TestEncodeCategoricals::test_encoding_is_consistent                  PASSED
+tests/test_preprocessor.py::TestEncodeCategoricals::test_original_dataframe_not_modified         PASSED
+tests/test_preprocessor.py::TestEncodeCategoricals::test_all_three_neighborhood_categories_encoded PASSED
+tests/test_preprocessor.py::TestSplitFeaturesTarget::test_returns_two_objects                    PASSED
+tests/test_preprocessor.py::TestSplitFeaturesTarget::test_price_not_in_features                  PASSED
+tests/test_preprocessor.py::TestSplitFeaturesTarget::test_target_is_price_column                 PASSED
+tests/test_preprocessor.py::TestSplitFeaturesTarget::test_features_shape_is_correct              PASSED
+tests/test_preprocessor.py::TestSplitFeaturesTarget::test_custom_target_column                   PASSED
+tests/test_preprocessor.py::TestSplitTrainTest::test_returns_four_objects                        PASSED
+tests/test_preprocessor.py::TestSplitTrainTest::test_train_test_sizes_are_correct                PASSED
+tests/test_preprocessor.py::TestSplitTrainTest::test_no_data_is_lost_in_split                    PASSED
+tests/test_preprocessor.py::TestSplitTrainTest::test_no_overlap_between_train_and_test           PASSED
+tests/test_preprocessor.py::TestSplitTrainTest::test_feature_columns_same_in_train_and_test      PASSED
+tests/test_preprocessor.py::TestSplitTrainTest::test_split_is_reproducible_with_same_seed        PASSED
+tests/test_preprocessor.py::TestSplitTrainTest::test_y_train_and_x_train_same_length             PASSED
+tests/test_preprocessor.py::TestPreprocessPipeline::test_preprocess_returns_five_objects         PASSED
+tests/test_preprocessor.py::TestPreprocessPipeline::test_preprocess_output_types                 PASSED
+tests/test_preprocessor.py::TestPreprocessPipeline::test_no_text_columns_in_processed_output     PASSED
+tests/test_preprocessor.py::TestPreprocessPipeline::test_label_encoders_populated_after_full_pipeline PASSED
+tests/test_preprocessor.py::TestSaveLoadEncoders::test_save_encoders_creates_file                PASSED
+tests/test_preprocessor.py::TestSaveLoadEncoders::test_load_encoders_restores_correctly          PASSED
+tests/test_preprocessor.py::TestSaveLoadEncoders::test_loaded_encoder_has_correct_categories     PASSED
+tests/test_preprocessor.py::TestEdgeCases::test_encoding_dataframe_with_no_categorical_columns   PASSED
+tests/test_preprocessor.py::TestEdgeCases::test_split_with_single_house                          PASSED
+tests/test_preprocessor.py::TestEdgeCases::test_all_same_neighborhood_type                       PASSED
+
+========================= 33 passed in 1.24 seconds ============================
+
+
+Summary of What This Test File Covers
+Test Class	What It Tests	# Tests
+TestDataPreprocessorInit	Object initializes correctly	3
+TestEncodeCategoricals	Text → number conversion	7
+TestSplitFeaturesTarget	X and y separation	5
+TestSplitTrainTest	80/20 data split	7
+TestPreprocessPipeline	Full pipeline end-to-end	4
+TestSaveLoadEncoders	Disk persistence of encoders	3
+TestEdgeCases	Unusual/boundary inputs	3
+Total		32 tests

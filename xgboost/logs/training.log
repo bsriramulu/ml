@@ -1,0 +1,103 @@
+2026-04-21 11:25:51,344 | INFO | root | Logging initialized | Level: INFO | File: logs/training.log
+2026-04-21 11:25:51,344 | INFO | __main__ | ============================================================
+2026-04-21 11:25:51,345 | INFO | __main__ |   XGBoost House Price Predictor v1.0.0
+2026-04-21 11:25:51,345 | INFO | __main__ |   Starting Full ML Pipeline
+2026-04-21 11:25:51,345 | INFO | __main__ | ============================================================
+2026-04-21 11:25:51,345 | INFO | __main__ | 
+--- PHASE 1: DATA GENERATION ---
+2026-04-21 11:25:51,345 | INFO | __main__ | ----------------------------------------
+2026-04-21 11:25:51,346 | INFO | src.data_generator | DataGenerator initialized | Houses: 500 | Seed: 42 | Using: local RandomState (isolated)
+2026-04-21 11:25:51,346 | INFO | src.data_generator | Starting dataset generation...
+2026-04-21 11:25:51,362 | INFO | src.data_generator | Dataset generated | Shape: (500, 7) | Price range: $126,432 - $704,082
+2026-04-21 11:25:51,369 | INFO | src.data_generator | Raw data saved to: data/raw/house_data_raw.csv
+2026-04-21 11:25:51,369 | INFO | __main__ | Generated dataset shape: (500, 7)
+2026-04-21 11:25:51,374 | INFO | __main__ | Sample data:
+   size_sqft  bedrooms  house_age  neighborhood_score  has_garage neighborhood_type          price
+0       3974         1          1                   4           1          Suburban  601841.585462
+1       1660         5         12                   7           1             Rural  416152.929957
+2       2094         5         39                   3           0          Suburban  321943.774622
+2026-04-21 11:25:51,374 | INFO | __main__ | 
+--- PHASE 2: DATA PREPROCESSING ---
+2026-04-21 11:25:51,374 | INFO | __main__ | ----------------------------------------
+2026-04-21 11:25:51,375 | INFO | src.data_preprocessor | DataPreprocessor initialized.
+2026-04-21 11:25:51,375 | INFO | src.data_preprocessor | Starting preprocessing pipeline...
+2026-04-21 11:25:51,376 | INFO | src.data_preprocessor | Encoding 1 categorical columns: ['neighborhood_type']
+2026-04-21 11:25:51,382 | INFO | src.data_preprocessor | Features (X) shape: (500, 6) | Target (y) shape:   (500,)
+2026-04-21 11:25:51,390 | INFO | src.data_preprocessor | Data split complete | Train: 400 houses | Test:  100 houses
+2026-04-21 11:25:51,390 | INFO | src.data_preprocessor | Preprocessing pipeline complete.
+2026-04-21 11:25:51,394 | INFO | src.data_preprocessor | Processed data saved to: data/processed/house_data_processed.csv
+2026-04-21 11:25:51,395 | INFO | src.data_preprocessor | Label encoders saved to: models/saved/label_encoders.pkl
+2026-04-21 11:25:51,396 | INFO | __main__ | Training samples : 400
+2026-04-21 11:25:51,396 | INFO | __main__ | Testing samples  : 100
+2026-04-21 11:25:51,396 | INFO | __main__ | Feature columns  : ['size_sqft', 'bedrooms', 'house_age', 'neighborhood_score', 'has_garage', 'neighborhood_type']
+2026-04-21 11:25:51,396 | INFO | __main__ | 
+--- PHASE 3: MODEL TRAINING ---
+2026-04-21 11:25:51,396 | INFO | __main__ | ----------------------------------------
+2026-04-21 11:25:51,397 | INFO | src.model_trainer | ModelTrainer initialized.
+2026-04-21 11:25:51,397 | INFO | src.model_trainer | Building XGBoost model with parameters:
+2026-04-21 11:25:51,397 | INFO | src.model_trainer |   n_estimators        : 200
+2026-04-21 11:25:51,397 | INFO | src.model_trainer |   max_depth           : 4
+2026-04-21 11:25:51,398 | INFO | src.model_trainer |   learning_rate       : 0.1
+2026-04-21 11:25:51,398 | INFO | src.model_trainer |   subsample           : 0.8
+2026-04-21 11:25:51,398 | INFO | src.model_trainer |   colsample_bytree    : 0.8
+2026-04-21 11:25:51,398 | INFO | src.model_trainer |   reg_alpha           : 0.1
+2026-04-21 11:25:51,399 | INFO | src.model_trainer |   reg_lambda          : 1.0
+2026-04-21 11:25:51,399 | INFO | src.model_trainer |   objective           : reg:squarederror
+2026-04-21 11:25:51,399 | INFO | src.model_trainer |   random_state        : 42
+2026-04-21 11:25:51,400 | INFO | src.model_trainer |   n_jobs              : -1
+2026-04-21 11:25:51,400 | INFO | src.model_trainer | XGBoost model built successfully.
+2026-04-21 11:25:51,400 | INFO | src.model_trainer | ============================================================
+2026-04-21 11:25:51,400 | INFO | src.model_trainer | STARTING XGBOOST TRAINING
+2026-04-21 11:25:51,401 | INFO | src.model_trainer | Training on   400 houses | Validating on 100 houses
+2026-04-21 11:25:51,401 | INFO | src.model_trainer | ============================================================
+2026-04-21 11:25:51,559 | INFO | src.model_trainer | ============================================================
+2026-04-21 11:25:51,559 | INFO | src.model_trainer | TRAINING COMPLETE in 0.16 seconds
+2026-04-21 11:25:51,560 | INFO | src.model_trainer | Final Training RMSE : 6,984.61
+2026-04-21 11:25:51,560 | INFO | src.model_trainer | Final Test RMSE     : 27,182.69
+2026-04-21 11:25:51,560 | INFO | src.model_trainer | ============================================================
+2026-04-21 11:25:51,574 | INFO | src.model_trainer | ✅ Model saved successfully to: models/saved/xgboost_house_model.json
+2026-04-21 11:25:51,575 | INFO | src.model_trainer |    File size: 73.5 KB
+2026-04-21 11:25:51,575 | INFO | __main__ | 
+--- PHASE 4: MODEL EVALUATION ---
+2026-04-21 11:25:51,576 | INFO | __main__ | ----------------------------------------
+2026-04-21 11:25:51,580 | INFO | src.model_evaluator | ModelEvaluator initialized.
+2026-04-21 11:25:51,580 | INFO | src.model_evaluator | Computing evaluation metrics...
+2026-04-21 11:25:51,584 | INFO | src.model_evaluator | Metrics | RMSE: $27,182.69 | MAE: $22,220.97 | R2: 0.9547 | MAPE: 6.14%
+2026-04-21 11:25:51,586 | INFO | src.model_trainer | Model metadata saved to: models/saved/model_metadata.yaml
+2026-04-21 11:25:51,590 | INFO | src.model_evaluator | Model Grade: [EXCELLENT] R2 > 0.90 - Model performs very well!
+2026-04-21 11:25:51,594 | INFO | src.model_evaluator | Performance report saved to: outputs/reports/model_performance.txt
+2026-04-21 11:25:51,595 | INFO | __main__ | 
+--- PHASE 5: GENERATING VISUALIZATIONS ---
+2026-04-21 11:25:51,595 | INFO | __main__ | ----------------------------------------
+2026-04-21 11:25:51,596 | INFO | src.visualizer | Visualizer initialized.
+2026-04-21 11:25:51,856 | INFO | src.visualizer | Plot saved to: outputs/plots/feature_importance.png
+2026-04-21 11:25:52,298 | INFO | src.visualizer | Plot saved to: outputs/plots/learning_curve.png
+2026-04-21 11:25:52,693 | INFO | src.visualizer | Plot saved to: outputs/plots/prediction_vs_actual.png
+2026-04-21 11:25:53,172 | INFO | src.visualizer | Plot saved to: outputs/plots/residuals.png
+2026-04-21 11:25:53,172 | INFO | __main__ | All visualizations saved to outputs/plots/
+2026-04-21 11:25:53,172 | INFO | __main__ | 
+--- PHASE 6: SAMPLE PREDICTIONS ---
+2026-04-21 11:25:53,172 | INFO | __main__ | ----------------------------------------
+2026-04-21 11:25:53,173 | INFO | src.predictor | Predictor initialized.
+2026-04-21 11:25:53,173 | INFO | __main__ | 
+Predicting prices for 3 new houses:
+2026-04-21 11:25:53,173 | INFO | __main__ | --------------------------------------------------
+2026-04-21 11:25:53,177 | INFO | src.predictor | Prediction complete: $507,116.28
+2026-04-21 11:25:53,177 | INFO | __main__ | House 1: 2500 sqft | 3 bed | Urban | Score 8 | Garage: Yes --> Predicted: $507,116.28
+2026-04-21 11:25:53,181 | INFO | src.predictor | Prediction complete: $219,011.36
+2026-04-21 11:25:53,182 | INFO | __main__ | House 2: 1200 sqft | 2 bed | Rural | Score 4 | Garage: No --> Predicted: $219,011.36
+2026-04-21 11:25:53,185 | INFO | src.predictor | Prediction complete: $697,506.19
+2026-04-21 11:25:53,186 | INFO | __main__ | House 3: 3800 sqft | 5 bed | Suburban | Score 9 | Garage: Yes --> Predicted: $697,506.19
+2026-04-21 11:25:53,186 | INFO | __main__ | 
+============================================================
+2026-04-21 11:25:53,186 | INFO | __main__ | 
+PIPELINE COMPLETE!
+2026-04-21 11:25:53,186 | INFO | __main__ | ============================================================
+2026-04-21 11:25:53,187 | INFO | __main__ | OUTPUT FILES GENERATED:
+2026-04-21 11:25:53,187 | INFO | __main__ |   Raw Data       : data/raw/house_data_raw.csv
+2026-04-21 11:25:53,187 | INFO | __main__ |   Processed Data : data/processed/house_data_processed.csv
+2026-04-21 11:25:53,187 | INFO | __main__ |   Trained Model  : models/saved/xgboost_house_model.json
+2026-04-21 11:25:53,187 | INFO | __main__ |   Report         : outputs/reports/model_performance.txt
+2026-04-21 11:25:53,188 | INFO | __main__ |   Plots          : outputs/plots/
+2026-04-21 11:25:53,188 | INFO | __main__ |   Logs           : logs/training.log
+2026-04-21 11:25:53,188 | INFO | __main__ | ============================================================

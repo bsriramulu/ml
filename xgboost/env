@@ -1,0 +1,14 @@
+# =============================================
+# Environment Variables
+# These are sensitive settings that should NOT 
+# be committed to version control (Git)
+# =============================================
+
+# Project Environment
+APP_ENV=development          # Options: development, production, testing
+
+# Logging Level Override (optional)
+LOG_LEVEL=INFO
+
+# Random seed override (optional)
+RANDOM_SEED=42

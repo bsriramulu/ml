@@ -1,0 +1,15 @@
+main.py
+  │
+  ├── config/config.yaml ──── (All settings)
+  │
+  ├── DataGenerator ────────── Phase 1: Makes the data
+  │
+  ├── DataPreprocessor ──────  Phase 2: Cleans the data
+  │
+  ├── ModelTrainer ──────────  Phase 3: Gradient Boosting!
+  │
+  ├── ModelEvaluator ────────  Phase 4: Measures accuracy
+  │
+  ├── Visualizer ────────────  Phase 5: Creates all charts
+  │
+  └── Predictor ─────────────  Phase 6: Predicts new houses

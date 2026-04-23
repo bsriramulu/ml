@@ -1,0 +1,39 @@
+
+
+# Step 1: Create virtual environment
+python -m venv venv
+
+# Step 2: Activate it
+source venv/bin/activate       # Mac/Linux
+venv\Scripts\activate          # Windows
+
+# Step 3: Install all dependencies
+# pip install -r requirements.txt
+
+### OR install teh below :
+pip install xgboost scikit-learn numpy pandas 
+
+# Visualization
+pip install matplotlib seaborn
+
+# Configuration Management
+pip install pyyaml python-dotenv
+
+# Logging & Utilities
+pip install colorlog
+
+# Model Persistence
+pip install joblib
+
+# Testing
+pip install pytest pytest-cov
+
+# Step 4: Run the complete pipeline
+python main.py
+
+# Step 5: Run all tests
+pytest tests/ -v --cov=src
+
+# Step 6: Check outputs
+ls outputs/plots/              # All 4 charts
+cat outputs/reports/model_performance.txt   # Full report
